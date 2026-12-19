@@ -1,0 +1,26 @@
+{
+  "name": "@prompttoinvoice/worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "@prompttoinvoice/config": "workspace:*",
+    "@prompttoinvoice/invoice-engine": "workspace:*",
+    "@prompttoinvoice/shared-types": "workspace:*",
+    "bullmq": "^5.41.1",
+    "dotenv": "^16.4.7",
+    "ioredis": "^5.5.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

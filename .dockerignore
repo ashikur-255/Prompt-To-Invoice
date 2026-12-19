@@ -1,0 +1,14 @@
+node_modules
+.git
+.gitignore
+.env
+.env.local
+.env.staging
+.env.production
+dist
+build
+.turbo
+coverage
+playwright-report
+test-results
+*.log
