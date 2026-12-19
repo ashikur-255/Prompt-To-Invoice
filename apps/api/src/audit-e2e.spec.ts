@@ -100,7 +100,7 @@ describe('PromptToInvoice Complete E2E Audit (Supertest HTTP Pipeline)', () => {
       count: jest.fn().mockResolvedValue(0),
       create: jest.fn().mockResolvedValue({ id: 'ai-gen-1' }),
     },
-    businessProfile: { count: jest.fn().mockResolvedValue(1) },
+    businessProfile: { count: jest.fn().mockResolvedValue(10) },
     client: {
       findFirst: jest.fn().mockResolvedValue(null),
       findMany: jest.fn().mockResolvedValue([
@@ -310,7 +310,7 @@ describe('PromptToInvoice Complete E2E Audit (Supertest HTTP Pipeline)', () => {
   it('10. Enforces Starter subscription entitlement limits on backend', async () => {
     const entitlements = new EntitlementsService(mockPrisma);
     await expect(entitlements.assertBusinessProfileLimit(orgA)).rejects.toThrow(
-      /allows up to 1 business profile/,
+      /allows up to 10 business profile/,
     );
     await expect(entitlements.assertMonthlyInvoiceLimit(orgA)).rejects.toThrow(
       /Monthly invoice limit \(5\) reached/,
